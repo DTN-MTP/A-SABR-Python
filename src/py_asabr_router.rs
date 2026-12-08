@@ -6,7 +6,7 @@ use pyo3::{
 };
 
 use a_sabr::{
-    contact_manager::segmentation::seg::SegmentationManager, contact_plan::{RealNode, from_tvgutil_file::TVGUtilContactPlan}, distance::sabr::SABR, errors::ASABRError, mk_router, multigraph::{Multigraph, NodeRef, RoutableNodeRef}, node_manager::none::NoManagement, pathfinding::Pathfinding, types::{Date, NodeID}, utils::{Routing, make_guard}, vnode::VirtualNodeInfo,
+    contact_manager::segmentation::seg::SegmentationManager, contact_plan::{RealNode, from_tvgutil_file::TVGUtilContactPlan}, distance::sabr::SABR, errors::ASABRError, mk_router_from_cp, mk_router_from_graph, multigraph::{Multigraph, NodeRef, RoutableNodeRef}, node_manager::none::NoManagement, pathfinding::Pathfinding, types::{Date, NodeID}, utils::{Routing, make_guard}, vnode::VirtualNodeInfo,
 };
 
 use crate::{py_asabr_bundle::PyAsabrBundle, py_asabr_contact::PyAsabrContact};
@@ -100,7 +100,7 @@ impl PyAsabrRouter {
         // NOTE: macro argument order must match your current macro definition:
         //   (id, router_type, NM, CM, prio_count, algo, multigraph, algo_args)
         let build_router = || -> Result<_, ASABRError> {
-            mk_router!(
+            mk_router_from_graph!(
                 id,
                 NoManagement,
                 SegmentationManager,
